@@ -1,0 +1,114 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load project_filters %}
+
+{% block body %}
+
+    <section id="contact" class="contact section">
+
+
+        <div class="container section-title" data-aos="fade-up">
+            <h2 class="text-creator">{% if language == 'fa' %}ارتباط با من{% else %}Contact me{% endif %}</h2>
+
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="d-flex align-items-lg-start justify-content-lg-start flex-lg-row flex-md-column flex-sm-column justify-content-md-center justify-content-sm-center align-items-md-center align-items-sm-center gy-4">
+
+                    <div class="mx-lg-5 mb-md-5 mb-sm-5">
+
+                        {% if contactInfo %}
+                            <div class="info-wrap">
+                                <div class="info-item d-flex align-items-center {% if language == 'fa' %}flex-row-reverse{% endif %}"
+                                     data-aos="fade-up" data-aos-delay="200">
+                                    <i class="bi bi-geo-alt flex-shrink-0 "></i>
+                                    <div>
+                                        <h3 class="{% if language == 'fa' %}text-end {% else %}text-start{% endif %} text-creator">
+                                            {% if language == 'fa' %}آدرس{% else %}Address{% endif %}</h3>
+                                        <p class="{% if language == 'fa' %}text-end {% else %}text-start{% endif %}">{{ contactInfo| address_contact_lang:language }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="info-item d-flex  align-items-center {% if language == 'fa' %}flex-row-reverse{% endif %}"
+                                     data-aos="fade-up" data-aos-delay="300">
+                                    <i class="bi bi-telephone flex-shrink-0"></i>
+                                    <div>
+                                        <h3 class="{% if language == 'fa' %}text-end {% else %}text-start{% endif %} text-creator">
+                                            {% if language == 'fa' %}موبایل{% else %}Phone Number{% endif %}</h3>
+                                        <p class="{% if language == 'fa' %}text-end {% else %}text-start{% endif %}">{{ contactInfo.phone_number }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="info-item d-flex align-items-center {% if language == 'fa' %}flex-row-reverse{% endif %}"
+                                     data-aos="fade-up" data-aos-delay="400">
+                                    <i class="bi bi-envelope flex-shrink-0"></i>
+                                    <div>
+                                        <h3 class="{% if language == 'fa' %}text-end{% else %}text-start{% endif %} text-creator">
+                                            {% if language == 'fa' %}ایمیل{% else %}email{% endif %}</h3>
+                                        <p class="{% if language == 'fa' %}text-end {% else %}text-start{% endif %}">{{ contactInfo.email }}</p>
+                                    </div>
+                                </div><!-- End Info Item -->
+
+                            </div>
+
+                        {% endif %}
+                    </div>
+
+                    <div class="w-75">
+                        <form method="post" action="{% url 'home:send_message' %}" data-aos="fade-up"
+                              data-aos-delay="200">
+                            {% csrf_token %}
+                            <div class="row gy-4">
+
+                                <div class="col-md-6">
+                                    <label for="name-field" class="pb-2 fw-bold text-light">{% if language == 'fa' %}
+                                        نام {% else %}Name{% endif %}</label>
+                                    <input type="text" name="name" id="name-field"
+                                           class="form-control {% if language == 'fa' %}text-end{% endif %}"
+                                           required="">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email-field" class="pb-2 fw-bold text-light">{% if language == 'fa' %}
+                                        ایمیل{% else %}Email{% endif %}</label>
+                                    <input type="email" class="form-control " name="email" id="email-field" required="">
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="subject-field" class="pb-2 fw-bold text-light">{% if language == 'fa' %}عنوان
+                                        پیام{% else %}Subject{% endif %}</label>
+                                    <input type="text"
+                                           class="  form-control {% if language == 'fa' %}text-end{% endif %}"
+                                           name="subject" id="subject-field"
+                                           required="">
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="message-field" class="pb-2 fw-bold text-light">{% if language == 'fa' %} متن
+                                        پیام{% else %}Message{% endif %}</label>
+                                    <textarea class="form-control {% if language == 'fa' %}text-end{% endif %}"
+                                              name="message" rows="5" id="message-field"
+                                              required=""></textarea>
+                                </div>
+
+                                <div class="col-md-12 text-center">
+
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                            <div class="alert alert-success my-3">{{ message }}</div>
+                                        {% endfor %}
+                                    {% endif %}
+                                    <button class="fw-bold btn-contact px-5 py-2" type="submit">{% if language == 'fa' %}ارسال پیام{% else %}
+                                        Message{% endif %}</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+    </section><!-- /Contact Section -->
+{% endblock %}

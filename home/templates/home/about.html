@@ -1,0 +1,60 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load project_filters %}
+{% block body %}
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+            <h2 class="text-creator">{% if language == 'fa' %}
+                درباره من
+            {% else %} About me{% endif %}
+            </h2>
+
+        </div><!-- End Section Title -->
+
+        <div class="container " data-aos="fade-up" data-aos-delay="100">
+            {% if about_content %}
+                <div class="about_card">
+                    <div class="row gy-4 justify-content-center align-items-center cta">
+                        <div class="col-lg-4 ">
+                            {% if about_content.image_about %}
+                                <div class="img-about-container">
+                                    <img src="{{ about_content.image_about.url }}" class="img-fluid rounded-5 img-about"
+                                         alt="About Image">
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-lg-8 content {% if language == 'fa' %}text-end{% endif %}">
+                            <h2 class="text-creator fs-2">{{ about_content|title_about_lang:language }}</h2>
+                            <p class="fst-italic py-2 text-light fs-4{% if language == 'fa' %}text-end text-light{% endif %}" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1500">
+                                {{ about_content|description_about_lang:language | linebreaksbr }}
+                            </p>
+
+
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            {% if skills %}
+                <div class="row mt-5 justify-content-center align-items-center">
+                    {% for skill in skills %}
+                        <div class="col-md-3 col-12 my-2">
+                            <div class="card skill-card " data-aos="flip-down"  data-aos-duration="1200" data-aos-delay="200">
+                                <div class="card-body text-center">
+                                    {{ skill.title_skill_en }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+        </div>
+
+    </section><!-- /About Section -->
+{% endblock %}

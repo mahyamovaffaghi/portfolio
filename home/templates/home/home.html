@@ -1,0 +1,29 @@
+{% extends '_base.html' %}
+
+{% load project_filters %}
+
+{% block body %}
+
+        <section id="hero" class="hero section">
+
+            <div class="container text-center" data-aos="zoom-out" data-aos-delay="100">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        {% if main_content %}
+                            <h2 class="text-light">{{ main_content|title_lang:language }}</h2>
+                            <p class="text-light">{{ main_content|description_lang:language | linebreaksbr  }}</p>
+
+                        {% endif %}
+                    <a href="{% url 'home:about' %}" class="btn-get-started fw-bold fs-5">{% if language == 'fa' %} درباره من{% else %}About Me{% endif %}</a>
+                    </div>
+                </div>
+            </div>
+
+        </section><!-- /Hero Section -->
+
+
+
+
+
+
+{% endblock %}

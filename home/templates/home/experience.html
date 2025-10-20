@@ -1,0 +1,39 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load project_filters %}
+{% block body %}
+    <section id="resume" class="resume section">
+
+        <div class="container">
+            <div class="row">
+                <div class="d-flex align-items-center justify-content-center " data-aos="fade-up" data-aos-delay="200">
+{#                    <h3 class="fw-bold mx-4 text-creator">#}
+{#                        {% if language == 'fa' %}سابقه کاری{% else %}Job Experience{% endif %}#}
+{#                    </h3>#}
+
+                    <div class="row">
+                        {% for exp in experience_content %}
+                            <div class="col-12 mb-4">
+                                <div class="resume-item mx-md-5 mx-0">
+                                    <h4 class="{% if language == 'fa' %}text-end{% endif %} text-creator lh-lg fw-bold fs-3">
+                                        {{ exp|title_experience_lang:language }}
+                                    </h4>
+                                    <h5 class="{% if language == 'fa' %}text-end{% endif %} text-creator fs-3">
+                                        {{ exp|time_experience_lang:language }}
+                                    </h5>
+                                    <p class="{% if language == 'fa' %}text-end{% endif %} text-light fs-4">
+                                        {{ exp|description_experience_lang:language|linebreaksbr }}
+                                    </p>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p>No job experience available.</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section><!-- /Resume Section -->
+{% endblock %}

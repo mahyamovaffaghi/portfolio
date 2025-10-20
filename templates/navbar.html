@@ -1,0 +1,45 @@
+<header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+        <a href="{% url 'home:main' %}" class="logo d-flex align-items-center me-auto me-xl-0 justify-content-evenly">
+
+            <img class="img-fluid img-logo" src="../static/img/MM__2_-removebg-preview.png"
+            >
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                <li><a href="{% url 'home:main' %}" class="text-light fs-5">{% if language == 'fa' %} صفحه اصلی  {% else %}
+                    Home {% endif %}</a></li>
+                <li><a href="{% url 'home:about' %}" class="text-light fs-5">{% if language == 'fa' %} درباره من  {% else %}
+                    About Me {% endif %}</a></li>
+                <li><a href="{% url 'home:experience' %}" class="text-light fs-5">{% if language == 'fa' %}  سابقه
+                    کاری  {% else %} Job Experience {% endif %}</a></li>
+                <li><a href="{% url 'home:project' %}" class="text-light fs-5">{% if language == 'fa' %}پروژه ها  {% else %}
+                    Projects {% endif %}</a></li>
+                <li><a href="{% url 'home:education' %}" class="text-light fs-5">{% if language == 'fa' %}  تحصیلات و
+                    مدارک  {% else %} Education & Certificates {% endif %}</a></li>
+                <li><a href="{% url 'home:contact_me' %}" class="text-light fs-5">{% if language == 'fa' %}  ارتباط با
+                    من  {% else %} Contact Me {% endif %}</a></li>
+            </ul>
+            <i class="mobile-nav-toggle text-light fw-bold d-xl-none bi bi-list"></i>
+        </nav>
+
+        <div class="header-social-links d-flex justify-content-center align-items-center">
+            <a href="https://www.github.com/mahyamovaffaghi" target="_blank" class="p-0 mb-3"><i
+                    class="bi bi-github fs-5"></i></a>
+            <a href="https://www.linkedin.com/in/mahya-movaffaghi" target="_blank" class="mb-3 linkedin p-0  "><i
+                    class="bi bi-linkedin fs-5"></i></a>
+             <a href="{% url 'home:switch_language' %}" class="mb-1  p-0 fs-5">
+                {% if language == 'fa' %} EN {% else %} FA {% endif %}
+            </a>
+            <a href="#" id="video-toggle-btn" class="p-0 mb-2" >
+                <i class="bi bi-moon-fill fs-5 "></i>
+            </a>
+
+
+
+        </div>
+
+    </div>
+</header>

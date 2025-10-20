@@ -1,0 +1,68 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load project_filters %}
+{% block body %}
+    <section id="portfolio" class="portfolio section d-flex flex-column justify-content-center align-items-center">
+        {% if education_content %}
+            <div class="container section-title " data-aos="fade-up">
+                <h2 class="text-creator">{% if language == 'fa' %}سوابق تحصیلی
+                {% else %}Education
+                {% endif %}</h2>
+            </div>
+            <div class="row ">
+                {% for edu in education_content %}
+                    <div class="col-md-6  mb-4 ">
+                        <div class="resume-item mx-md-5 mx-0">
+                            <h4 class="{% if language == 'fa' %}text-end{% endif %} text-creator lh-lg fw-bold fs-3">
+                                {{ edu | title_education_lang:language }}
+                            </h4>
+                            <h5 class="{% if language == 'fa' %}text-end{% endif %} text-creator fs-3">
+                                {{ edu |  university_info_education_lang:language }}
+                            </h5>
+                            <p class="{% if language == 'fa' %}text-end{% endif %} text-light fs-4">
+                                {{ edu | year_education_lang:language }}
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+        <div class="container section-title " data-aos="fade-up">
+            <h2 class="text-creator">{% if language == 'fa' %}گواهینامه ها
+            {% else %}Certificates
+            {% endif %}</h2>
+        </div>
+
+        <div class="container">
+
+            <div class="isotope-layout" data-layout="masonry" data-sort="original-order">
+
+                <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+                    {% for c in  certificates %}
+                        <div class="col-lg-4 col-md-6  border-dark portfolio-item isotope-item filter-app">
+                            <img src="{{ c.image_certificate.url }}" class="portfolio-img " alt="">
+                            <div class="portfolio-info">
+                                <h4>{{ c| description_certificate_lang:language }}</h4>
+
+                                <a href="{{ c.image_certificate.url }}"
+                                   data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i
+                                        class="bi bi-zoom-in"></i></a>
+                            </div>
+                        </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section><!-- /Portfolio Section -->
+
+
+{% endblock %}

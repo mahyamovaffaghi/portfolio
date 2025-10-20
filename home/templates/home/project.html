@@ -1,0 +1,54 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load project_filters %}
+{% block body %}
+    <section id="resume" class="resume section">
+
+        <div class="container">
+            <div class="row">
+                <div class="d-flex align-items-center justify-content-center " data-aos="fade-up" data-aos-delay="200">
+                    <div class="row">
+                        {% for exp in project_content %}
+                            <div class="col-12 mb-5">
+                                <div class="resume-item mx-5">
+
+                                    <h4 class="{% if language == 'fa' %}text-end{% endif %} text-creator fs-3 lh-lg">
+                                        {{ exp|title_project_lang:language }}
+                                    </h4>
+                                    <h5 class="{% if language == 'fa' %}text-end{% endif %} text-creator fs-3">
+                                        {{ exp|time_project_lang:language }}
+                                    </h5>
+                                    <p class="{% if language == 'fa' %}text-end{% endif %} text-light fs-4">
+                                        {{ exp|description_project_lang:language|linebreaksbr }}
+                                    </p>
+                                    {% if exp.url %}
+                                        <div class="project-overlay d-flex flex-column justify-content-center align-items-center">
+                                            <a href="{{ exp.url }}" target="_blank" class="btn btn-light mt-3 fs-4">
+                                                {% if language == 'fa' %}مشاهده وب سایت  {% else %}Visit
+                                                    Website{% endif %}
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                    <!-- بخش تصویر -->
+                                    {% if exp.image_project%}
+                                        <div class="text-center mt-3">
+                                            <img src="{{ exp.image_project.url }}" class="img-fluid rounded shadow w-50"
+                                                 alt="{{ exp|title_project_lang:language }}">
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p>No project available.</p>
+                        {% endfor %}
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+{% endblock %}
